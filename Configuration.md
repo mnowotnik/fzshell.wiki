@@ -62,7 +62,60 @@ subexpressions (`(foo)`) and named subexpressions (`(?P<foo>bar)`). Text matched
 expressions can be referenced by chosen names (`foo`) in the case of named subexpressions or 
  indices preceded by an underscore (`_1`). 
 
+### sources
+
+A list of completion sources. A single completion source can also be defined inline in a completion definition for convenience.
+
+### replacement
+
+Optional field. [Go template](#Template-syntax) that has access to pattern capture groups. Its input is `item` variable that
+is returned from a `map` expression if available or `cmd` otherwise. Must return a string.
+
+### selectFirst
+
+Optional field. A bool variable that will cause fzshell to immediately return the first completion entry.
+
+### itemSeparator
+
+Optional field. Has value " " by default. A string used to separate multiple completion entries. For example if you choose entries A,B,C, you will
+see string "AxBxC" returned if `itemSeparator` is set to "x".
+
+### layout
+
+If set "concise", the finder window has more compact layout.
+
+## completion source
+
+Basically, a command and set of expressions that return a single list of completions. A completion definition can have
+multiple sources or just one defined inline.
+
 ### cmd
 
-`cmd` field MAY be defined in a definition. It is the shell expression that will evaluated to 
-generate completions. If `cmd` is not defined, the line buffer 
+Optional field. It is a shell expression that will evaluated to 
+generate completions. If `cmd` is not defined, the line buffer will be simply replaced by `replacement` if available.
+
+### map
+
+Optional field. Go template that has access to pattern capture groups. Its input is `item` variable that
+is a single line from the text returned by the `cmd` expression. Must return a string.
+
+### filter
+
+Optional field. Like `map`, but must return a `bool` value.
+
+### mapView
+
+Optional field. Like `map`, but only modifies how a completion entry is shown in a finder window.
+
+### preview
+
+Optional field. Like `map`, with a few exceptions. Has access to `item` variable that is returned by `map` and similarly to capture groups. The result of a `preview` template is shown in the window on the right side.
+
+## lineSeparator
+
+Used to split lines returned by `cmd`. "\n" by default.
+
+## headerLines
+
+Integer. Described how many lines of the `cmd` output should be treated as header.
+
