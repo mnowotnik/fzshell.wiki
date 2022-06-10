@@ -1,4 +1,22 @@
-
+- [Keybindings](#keybindings)
+    + [bash](#bash)
+    + [zsh](#zsh)
+- [fzshell.yaml](#fzshellyaml)
+  * [completions](#completions)
+    + [pattern](#pattern)
+    + [sources](#sources)
+    + [replacement](#replacement)
+    + [selectFirst](#selectfirst)
+    + [itemSeparator](#itemseparator)
+    + [layout](#layout)
+  * [completion source](#completion-source)
+    + [cmd](#cmd)
+    + [map](#map)
+    + [filter](#filter)
+    + [mapView](#mapview)
+    + [preview](#preview)
+  * [lineSeparator](#lineseparator)
+  * [headerLines](#headerlines)
 
 
 # Keybindings
