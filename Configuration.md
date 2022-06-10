@@ -129,11 +129,11 @@ Optional field. Like `map`, but only modifies how a completion entry is shown in
 
 Optional field. Like `map`, with a few exceptions. Has access to `item` variable that is returned by `map` and similarly to capture groups. The result of a `preview` template is shown in the window on the right side.
 
-## lineSeparator
+### lineSeparator
 
 Used to split lines returned by `cmd`. "\n" by default.
 
-## headerLines
+### headerLines
 
 Integer. Described how many lines of the `cmd` output should be treated as header.
 
