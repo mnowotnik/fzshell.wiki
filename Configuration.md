@@ -15,8 +15,8 @@
     + [filter](#filter)
     + [mapView](#mapview)
     + [preview](#preview)
-  * [lineSeparator](#lineseparator)
-  * [headerLines](#headerlines)
+    + [lineSeparator](#lineseparator)
+    + [headerLines](#headerlines)
 
 
 # Keybindings
