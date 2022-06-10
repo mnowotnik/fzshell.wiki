@@ -91,9 +91,9 @@ After:
 
 ```yaml
   - pattern: 'kubectl (.+) (pod/)'
-    source:
-    - command: "kubectl get pods"
-      itemTmpl: '{{ .item | split " " | mapGet "_0" }}'
+    sources:
+    - cmd: "kubectl get pods"
+      map: '{{ .item | split " " | mapGet "_0" }}'
       headerLines: 1
 ```
 
