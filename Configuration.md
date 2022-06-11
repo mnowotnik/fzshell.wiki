@@ -27,17 +27,17 @@ Take into account that `bash` and `zsh` have different syntax for keybinding.
 
 ### bash
 
-Default value for keybinding is `\C-n`. To set binding to `Ctrl-x` for example,
-you need run this command somewhere in your `.bashrc`:
+Default value for keybinding is `\C-n`. To set binding to `Ctrl-x`,
+add this line to `.bashrc`:
 
 ```bash
-export FZSHELL_BIND_KEY="\C-b"
+export FZSHELL_BIND_KEY="\C-x"
 ``` 
 
 ### zsh
 
-Default value for keybinding is `^n`. To set binding to `Ctrl-x` for example,
-you need run this command somewhere in your `.bashrc`:
+Default value for keybinding is `^n`. To set binding to `Ctrl-x`,
+add thi line `.zshrc`:
 
 ```bash
 export FZSHELL_BIND_KEY="^x"
@@ -95,7 +95,7 @@ Optional field. A bool variable that will cause fzshell to immediately return th
 
 ### itemSeparator
 
-Optional field. Has value " " by default. A string used to separate multiple completion entries. For example if you choose entries A,B,C, you will
+Optional field. Single space character (`" "`) by default. A string used to separate multiple completion entries. For example if you choose entries A,B,C, you will
 see string "AxBxC" returned if `itemSeparator` is set to "x".
 
 ### layout
@@ -109,7 +109,7 @@ multiple sources or just one defined inline.
 
 ### cmd
 
-Optional field. It is a shell expression that will evaluated to 
+Optional field. It is a shell expression that will be evaluated by `Bash` to 
 generate completions. If `cmd` is not defined, the line buffer will be simply replaced by `replacement` if available.
 
 ### map
@@ -127,7 +127,7 @@ Optional field. Like `map`, but only modifies how a completion entry is shown in
 
 ### preview
 
-Optional field. Like `map`, with a few exceptions. Has access to `item` variable that is returned by `map` and similarly to capture groups. The result of a `preview` template is shown in the window on the right side.
+Optional field. Like `map`, with a few exceptions. Has access to `item` variable that is returned by `map` and similarly to `pattern` capture groups. The result of a `preview` template is shown in the window on the right side.
 
 ### lineSeparator
 
