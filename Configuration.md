@@ -90,6 +90,10 @@ subexpressions (`(foo)`) and named subexpressions (`(?P<foo>bar)`). Text matched
 expressions can be referenced by chosen names (`foo`) in the case of named subexpressions or 
  indices preceded by an underscore (`_1`). 
 
+> :warning: Pattern by default matches the end of a string. "$" is added at the end of a pattern.
+> Keep that in mind when writing new patterns.
+> If you think this behavior is unintuitive, hard to live with, and you have better idea, make a feature request.
+
 ### sources
 
 A list of completion sources. A single completion source can also be defined inline in a completion definition for convenience.
