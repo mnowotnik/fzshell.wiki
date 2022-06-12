@@ -1,6 +1,7 @@
 - [Keybindings](#keybindings)
     + [bash](#bash)
     + [zsh](#zsh)
+    + [fish](#fish)
 - [fzshell.yaml](#fzshellyaml)
   * [completions](#completions)
     + [pattern](#pattern)
@@ -42,7 +43,6 @@ add this line `.zshrc`:
 ```bash
 export FZSHELL_BIND_KEY="^x"
 ``` 
-
 
 ### fish
 
