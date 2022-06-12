@@ -37,10 +37,20 @@ export FZSHELL_BIND_KEY="\C-x"
 ### zsh
 
 Default value for keybinding is `^n`. To set binding to `Ctrl-x`,
-add thi line `.zshrc`:
+add this line `.zshrc`:
 
 ```bash
 export FZSHELL_BIND_KEY="^x"
+``` 
+
+
+### fish
+
+Default value for keybinding is `\cn`. To set binding to `Ctrl-x`,
+add this line `.zshrc`:
+
+```bash
+export FZSHELL_BIND_KEY="\cx"
 ``` 
 
 # fzshell.yaml
