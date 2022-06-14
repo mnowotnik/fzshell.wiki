@@ -99,7 +99,7 @@ After:
 
 ### jq
 
-#### Explore json by gradually narrowing your result <a name="jq-explore"></a>
+#### Explore json by gradually narrowing your result <a name="explore-json"></a>
 
 ```yaml
   - pattern: "jq '?(\\.[^']*)'? (\\w+.json)"
