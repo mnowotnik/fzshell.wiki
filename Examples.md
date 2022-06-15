@@ -103,11 +103,9 @@ After:
 
 ```yaml
   - pattern: "jq '?(\\.[^']*)'? (\\w+.json)"
-    replacement: jq '{{ .item }}' {{ ._2 }}
+    replacement: jq '{{._1}}[{{ .item }}]' {{._2}}
     cmd: 'jq $1 $2 | jq keys | jq  ". []"'
-    map: '{{ ._1 }}{{ printf "[%s]" .item }}'
-    preview: >
-      jq -C '{{._1}}['{{.item}}']'  {{._2}}
+    preview: jq -C '{{._1}}[{{.item}}]'  {{._2}}
 ```
 
 Matching pattern example: `jq . pets.json`
@@ -118,8 +116,7 @@ Alternative pattern:
   - pattern: 'cat (\w+\.json) \| jq (\..*)'
     cmd: 'jq $2 $1 | jq keys | jq  ". []"'
     map: '{{ ternary (printf ".%s" .item) (printf "[%s]" .item) (hasPrefix "\"" .item) }}'
-    preview: >
-      jq -C '{{._2}}['{{.item}}']'  {{._1}}
+    preview: jq -C '{{._2}}[{{.item}}]'  {{._1}}
 ```
 
 Matching pattern example: `cat pets.json | jq .`
