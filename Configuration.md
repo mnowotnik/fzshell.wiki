@@ -64,14 +64,13 @@ completions:
   - pattern: 'cat (\w+\.json) \| jq (\..*)'
     cmd: 'jq $2 $1 | jq keys | jq  ". []"'
     map: '{{ ternary (printf ".%s" .item) (printf "[%s]" .item) (hasPrefix "\"" .item) }}'
-    preview: '{{ shell "jq " ._2 .item " " ._1 }}'
+    preview: >
+      jq -C '{{._2}}[{{.item}}]'  {{._1}}
 
   - pattern: "jq '?(\\.[^']*)'? (\\w+.json)"
-    replacement: jq '{{ .item }}' {{ ._2 }}
+    replacement: jq '{{._1}}[{{ .item }}]' {{._2}}
     cmd: 'jq $1 $2 | jq keys | jq  ". []"'
-    map: '{{ ._1 }}{{ printf "[%s]" .item }}'
-    preview: >
-      {{ shell "jq '" .item "' " ._2 }}
+    preview: jq -C '{{._1}}[{{.item}}]'  {{._2}}
 
   - pattern: "docker rm"
     cmd: "docker ps -a --format '{{.Names}}\t{{.ID}}\t{{.Image}}\t{{.Status}}'"
@@ -116,7 +115,7 @@ is a single line from the text returned by the `cmd` expression. Must return a s
 
 ### preview
 
-Optional field. Should return a string that is a `Bash` command to show the preview of an item. Has access to `item` variable that is returned by `map` and similarly to `pattern` capture groups. The result of a `preview` template is shown in the window on the right side. Since `.item` variable is effectively the same as the placeholder value in fzf, `{}`, it is being automatically single quoted by fzf. **You should avoid placing quotes around `.item` for this reason.**
+Optional field. Should return a string that is a `Bash` command to show the preview of an item. Has access to `item` variable that is returned by `map` and similarly to `pattern` capture groups. The result of a `preview` template is shown in the window on the right side.
 
 ### headerLines
 
