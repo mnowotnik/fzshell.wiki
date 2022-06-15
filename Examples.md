@@ -92,9 +92,9 @@ After:
 ```yaml
   - pattern: 'kubectl (.+) (pod/)'
     sources:
-    - cmd: "kubectl get pods"
-      map: '{{ .item | split " " | mapGet "_0" }}'
-      headerLines: 1
+    cmd: "kubectl get pods"
+    map: '{{ .item | split " " | mapGet "_0" }}'
+    headerLines: 1
 ```
 
 ### jq
@@ -107,7 +107,7 @@ After:
     cmd: 'jq $1 $2 | jq keys | jq  ". []"'
     map: '{{ ._1 }}{{ printf "[%s]" .item }}'
     preview: >
-      {{ shell "jq '" .item "' " ._2 }}
+      jq -C '{{._1}}{{printf "[%s]" .item}}' {{._2}}
 ```
 
 Matching pattern example: `jq . pets.json`
@@ -118,7 +118,8 @@ Alternative pattern:
   - pattern: 'cat (\w+\.json) \| jq (\..*)'
     cmd: 'jq $2 $1 | jq keys | jq  ". []"'
     map: '{{ ternary (printf ".%s" .item) (printf "[%s]" .item) (hasPrefix "\"" .item) }}'
-    preview: '{{ shell "jq " ._2 .item " " ._1 }}'
+    preview: >
+      jq -C '{{._2}}{{printf "[%s]" .item}}' {{._1}}
 ```
 
 Matching pattern example: `cat pets.json | jq .`
