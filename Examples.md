@@ -107,7 +107,7 @@ After:
     cmd: 'jq $1 $2 | jq keys | jq  ". []"'
     map: '{{ ._1 }}{{ printf "[%s]" .item }}'
     preview: >
-      jq -C '{{._1}}{{printf "[%s]" .item}}' {{._2}}
+      jq -C '{{._1}}['{{.item}}']'  {{._2}}
 ```
 
 Matching pattern example: `jq . pets.json`
@@ -119,7 +119,7 @@ Alternative pattern:
     cmd: 'jq $2 $1 | jq keys | jq  ". []"'
     map: '{{ ternary (printf ".%s" .item) (printf "[%s]" .item) (hasPrefix "\"" .item) }}'
     preview: >
-      jq -C '{{._2}}{{printf "[%s]" .item}}' {{._1}}
+      jq -C '{{._2}}['{{.item}}']'  {{._1}}
 ```
 
 Matching pattern example: `cat pets.json | jq .`
