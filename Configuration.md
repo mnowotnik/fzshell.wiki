@@ -5,19 +5,15 @@
 - [fzshell.yaml](#fzshellyaml)
   * [completions](#completions)
     + [pattern](#pattern)
-    + [sources](#sources)
     + [replacement](#replacement)
     + [selectFirst](#selectfirst)
     + [itemSeparator](#itemseparator)
-    + [layout](#layout)
-  * [completion source](#completion-source)
     + [cmd](#cmd)
     + [map](#map)
-    + [filter](#filter)
-    + [mapView](#mapview)
     + [preview](#preview)
-    + [lineSeparator](#lineseparator)
     + [headerLines](#headerlines)
+    + [header](#header)
+
 
 
 # Keybindings
@@ -94,10 +90,6 @@ expressions can be referenced by chosen names (`foo`) in the case of named subex
 > Keep that in mind when writing new patterns.
 > If you think this behavior is unintuitive, hard to live with, and you have better idea, make a feature request.
 
-### sources
-
-A list of completion sources. A single completion source can also be defined inline in a completion definition for convenience.
-
 ### replacement
 
 Optional field. [Go template](#Template-syntax) that has access to pattern capture groups. Its input is `item` variable that
@@ -112,15 +104,6 @@ Optional field. A bool variable that will cause fzshell to immediately return th
 Optional field. Single space character (`" "`) by default. A string used to separate multiple completion entries. For example if you choose entries A,B,C, you will
 see string "AxBxC" returned if `itemSeparator` is set to "x".
 
-### layout
-
-If set "concise", the finder window has more compact layout.
-
-## completion source
-
-Basically, a command and set of expressions that return a single list of completions. A completion definition can have
-multiple sources or just one defined inline.
-
 ### cmd
 
 Optional field. It is a shell expression that will be evaluated by `Bash` to 
@@ -131,23 +114,15 @@ generate completions. If `cmd` is not defined, the line buffer will be simply re
 Optional field. Go template that has access to pattern capture groups. Its input is `item` variable that
 is a single line from the text returned by the `cmd` expression. Must return a string.
 
-### filter
-
-Optional field. Like `map`, but must return a `bool` value.
-
-### mapView
-
-Optional field. Like `map`, but only modifies how a completion entry is shown in a finder window.
-
 ### preview
 
-Optional field. Like `map`, with a few exceptions. Has access to `item` variable that is returned by `map` and similarly to `pattern` capture groups. The result of a `preview` template is shown in the window on the right side.
-
-### lineSeparator
-
-Used to split lines returned by `cmd`. "\n" by default.
+Optional field. Should return a string that is a `Bash` command to show the preview of an item. Has access to `item` variable that is returned by `map` and similarly to `pattern` capture groups. The result of a `preview` template is shown in the window on the right side.
 
 ### headerLines
 
 Integer. Described how many lines of the `cmd` output should be treated as header.
+
+### header
+
+String or list of strings. Sticky header that is at the bottom row.
 
