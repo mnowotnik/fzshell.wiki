@@ -33,7 +33,7 @@ Additionally, the following functions are available:
 The `cmd` function evaluates a single command (without creating a subshell). 
 
 ```bash
-{{ .cmd echo foo .item }} 
+{{ .cmd "echo" "foo" .item }} 
 ```
 
 Returns "foo bar" if `item == "bar"`.
