@@ -115,7 +115,7 @@ is a single line from the text returned by the `cmd` expression. Must return a s
 
 ### preview
 
-Optional field. Should return a string that is a `Bash` command to show the preview of an item. Has access to `item` variable that is returned by `map` and similarly to `pattern` capture groups. The result of a `preview` template is shown in the window on the right side.
+Optional field. Should return a string that is a `Bash` command to show the preview of an item. Has access to `item` variable and similarly to `pattern` capture groups. The result of a `preview` command is shown in the window on the right side.
 
 ### headerLines
 
