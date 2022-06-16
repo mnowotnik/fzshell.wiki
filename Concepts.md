@@ -6,14 +6,9 @@ To better understand how fzshell works it is beneficial to define some terms fir
 
 The line you can see on the screen that contains a cursor. The same line is also kept in memory and can be manipulated.
 
-### left buffer (lbuffer)
-
-The part of a line buffer that is strictly to the left of a cursor. It is the only part changed by fzshell.
-What is under and to the right of the cursor is untouched.
-
 ### finder
 
-A window used to search through entries. Right now fzshell uses modified [go-fuzzyfinder](https://github.com/ktr0731/go-fuzzyfinder).
+A window used to search through entries. Right now fzshell uses modified [fzf](https://github.com/mnowotnik/fzf).
 
 ### Go template
 
