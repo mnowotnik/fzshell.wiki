@@ -24,7 +24,7 @@ Table of Contents
 
 ```yaml
   - pattern: 'git commit  -m "'
-    selectSingle: true
+    selectFirst: true
     cmd: git rev-parse --abbrev-ref HEAD
     map: '{{ .item | split "/" | mapGet "_1" }}'
 ```
@@ -47,7 +47,7 @@ Expands `pusho` into `push origin` command that uses current branch as a origin.
 
 ```yaml
   - pattern: 'git pusho'
-    selectSingle: true
+    selectFirst: true
     cmd: "git rev-parse --abbrev-ref HEAD"
     map: ' push -u origin {{.item}}'
     replacement: "git {{.item}}"
@@ -91,7 +91,6 @@ After:
 
 ```yaml
   - pattern: 'kubectl (.+) (pod/)'
-    sources:
     cmd: "kubectl get pods"
     map: '{{ .item | split " " | mapGet "_0" }}'
     headerLines: 1
