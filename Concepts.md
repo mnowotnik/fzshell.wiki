@@ -16,5 +16,5 @@ A string evaluated by a template engine. Can contain template expression that st
 
 ### Go template expression
 
-Parts of a template that designated by double curly brackets `{{`. They can contain functions, variables and other subexpressions like assignments, iteration and chaining.
+Parts of a template designated by double curly brackets `{{`. They can contain functions, variables and other subexpressions like assignments, iteration and chaining.
 
