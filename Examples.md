@@ -8,6 +8,7 @@ Table of Contents
 * [git](#git)
   * [Copy a ticket id from a branch](#copy-ticket)
   * [Alias for push origin](#pusho)
+  * [Choose a commit to rebase on](#rebase)
 * [docker](#docker)
   * [Remove a docker container](#docker-rm)
   * [Remove a docker image](#docker-rmi)
@@ -64,6 +65,16 @@ After:
 ```bash
 ~/Projects/fzshell feature/FZ-123
 ❯ git push -u origin feature/FZ-123
+```
+
+### Choose a commit to rebase on <a name="rebase"></a>
+
+```yaml
+  - pattern: '(git rebase *-?i?) *'
+    replacement: '{{._1}} {{.item | splitList " " | listGet 0}}'
+    cmd: git log --oneline
+    preview: >
+      git show --color '{{.item | splitList " " | listGet 0 }}'
 ```
 
 ### docker
