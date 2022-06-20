@@ -6,7 +6,7 @@
   * [completions](#completions)
     + [pattern](#pattern)
     + [replacement](#replacement)
-    + [selectFirst](#selectfirst)
+    + [selectOne](#selectone)
     + [itemSeparator](#itemseparator)
     + [cmd](#cmd)
     + [map](#map)
@@ -94,9 +94,9 @@ expressions can be referenced by chosen names (`foo`) in the case of named subex
 Optional field. [Go template](#Template-syntax) that has access to pattern capture groups. Its input is `item` variable that
 is returned from a `map` expression if available or `cmd` otherwise. Must return a string.
 
-### selectFirst
+### selectOne
 
-Optional field. A bool variable that will cause fzshell to immediately return the first completion entry.
+Optional field. A bool variable that will cause fzshell to immediately return the only completion. 
 
 ### itemSeparator
 
